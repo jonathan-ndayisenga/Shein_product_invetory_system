@@ -1,0 +1,79 @@
+<!-- templates/vouchers/voucher_pdf.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shein Voucher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .voucher {
+            width: 300px;
+            margin: 0 auto;
+            border: 2px solid #000;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        .label {
+            font-weight: 600;
+        }
+        .status-paid { color: green; }
+        .status-partial { color: orange; }
+        .status-unpaid { color: red; }
+    </style>
+</head>
+<body>
+    <div class="voucher">
+        <div class="header">SHEIN VOUCHER</div>
+
+        <div class="row">
+            <div class="label">Client:</div>
+            <div>{{ voucher.client_name }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Total USD:</div>
+            <div>${{ voucher.total_usd }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Dollar Rate:</div>
+            <div>{{ voucher.exchange_rate }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Tax:</div>
+            <div>{{ voucher.tax_percentage }}%</div>
+        </div>
+        <div class="row">
+            <div class="label">Total UGX:</div>
+            <div>{{ voucher.total_ugx|floatformat:0 }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Amount Paid:</div>
+            <div>{{ voucher.amount_paid|floatformat:0 }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Balance:</div>
+            <div>{{ voucher.balance|floatformat:0 }}</div>
+        </div>
+        <div class="row">
+            <div class="label">Status:</div>
+            <div class="status-{{ voucher.status }}">
+                {{ voucher.get_status_display }}
+                {% if voucher.status == 'paid' %} ✅{% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

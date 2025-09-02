@@ -1,0 +1,60 @@
+{% extends 'vouchers/base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 mt-10">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-3">System Settings</h1>
+  
+  <form method="post" class="space-y-6">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Exchange Rate Field -->
+      <div class="space-y-2 w-full">
+        <label for="{{ form.exchange_rate.id_for_label }}" class="block text-sm font-medium text-gray-700">
+          USD to UGX Exchange Rate
+        </label>
+        <div class="relative rounded-md shadow-sm">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <span class="text-gray-500 sm:text-sm"></span>
+          </div>
+          {{ form.exchange_rate|add_class:"form-input pl-7 pr-3 py-2 block w-full border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" }}
+        </div>
+        {% if form.exchange_rate.errors %}
+          <p class="text-sm text-red-600">{{ form.exchange_rate.errors.0 }}</p>
+        {% endif %}
+        <p class="text-sm text-gray-500">
+          Current rate: 1 USD = {{ form.instance.exchange_rate|default:"N/A" }} UGX
+        </p>
+      </div>
+
+      <!-- Tax Percentage Field -->
+      <div class="space-y-2 w-full">
+        <label for="{{ form.tax_percentage.id_for_label }}" class="block text-sm font-medium text-gray-700">
+          Tax Percentage
+        </label>
+        <div class="relative rounded-md shadow-sm">
+          {{ form.tax_percentage|add_class:"form-input pr-10 py-2 block w-full border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" }}
+          <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+            <span class="text-gray-500 sm:text-sm">%</span>
+          </div>
+        </div>
+        {% if form.tax_percentage.errors %}
+          <p class="text-sm text-red-600">{{ form.tax_percentage.errors.0 }}</p>
+        {% endif %}
+        <p class="text-sm text-gray-500">Applied to all new vouchers</p>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="mt-10 border-t pt-6 flex justify-end space-x-4">
+      <a href="{% url 'dashboard' %}" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        Cancel
+      </a>
+      <button type="submit" class="px-4 py-2 rounded-md text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        Save Settings
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'vouchers/base.html' %}
+{% block content %}
+<div class="max-w-sm mx-auto border-2 border-black p-6 bg-white rounded-lg text-black font-sans">
+    <h2 class="text-xl font-bold text-center mb-4">SHEIN VOUCHER</h2>
+
+    <div class="space-y-2 text-sm">
+        <div class="flex justify-between">
+            <span class="font-semibold">Client:</span>
+            <span>{{ voucher.client_name }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Total USD:</span>
+            <span>${{ voucher.total_usd }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Dollar Rate:</span>
+            <span>{{ voucher.exchange_rate }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Tax:</span>
+            <span>{{ voucher.tax_percentage }}%</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Total UGX:</span>
+            <span>{{ voucher.total_ugx|floatformat:0 }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Amount Paid:</span>
+            <span>{{ voucher.amount_paid|floatformat:0 }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Balance:</span>
+            <span>{{ voucher.balance|floatformat:0 }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-semibold">Status:</span>
+            <span class="{% if voucher.status == 'paid' %}text-green-600{% elif voucher.status == 'partial' %}text-yellow-500{% else %}text-red-600{% endif %}">
+                {{ voucher.get_status_display }}
+                {% if voucher.status == 'paid' %}✅{% endif %}
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}

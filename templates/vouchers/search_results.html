@@ -1,0 +1,17 @@
+{% extends 'vouchers/base.html' %}
+
+{% block content %}
+  <h2 class="text-2xl font-bold mb-4">Search Results for "{{ query }}"</h2>
+
+  {% if results %}
+    <ul class="space-y-2">
+      {% for voucher in results %}
+        <li class="p-3 border rounded shadow-sm">
+          <strong>{{ voucher.client_name }}</strong> – {{ voucher.total_usd }} USD
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-gray-500">No vouchers found for that client name.</p>
+  {% endif %}
+{% endblock %}

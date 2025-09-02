@@ -1,0 +1,61 @@
+
+<body class="h-full bg-gray-100 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+<main class="p-4">
+  <nav class="bg-gray-800 dark:bg-gray-900 p-4 shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      
+      <!-- Logo / Brand -->
+      <a href="{% url 'dashboard' %}" class="text-white text-xl font-semibold">
+        Shein System
+      </a>
+
+      <!-- Nav links + Search + Theme toggle -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Links -->
+        <a href="{% url 'create_voucher' %}" class="text-gray-300 hover:text-white">
+          Create Voucher
+        </a>
+        <a href="{% url 'system_settings' %}" class="text-gray-300 hover:text-white">
+          Settings
+        </a>
+        <a href="{% url 'voucher_history' %}" class="text-gray-300 hover:text-white">
+          History
+        </a>
+
+        <!-- Search Form -->
+        <form action="{% url 'dashboard' %}" method="get" class="flex">
+          <input type="text" name="q" placeholder="Search clients"
+                 class="px-3 py-1 rounded-l border border-gray-500 dark:border-gray-600
+                        dark:bg-gray-800 dark:text-gray-100
+                        focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button type="submit"
+                  class="px-4 py-1 bg-blue-600 text-white rounded-r hover:bg-blue-700 transition">
+            Search
+          </button>
+        </form>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle"
+                class="rounded-lg bg-white/10 px-3 py-2 text-sm backdrop-blur hover:bg-white/20 
+                       transition dark:bg-white/5 dark:hover:bg-white/10"
+                type="button" title="Toggle dark / light">
+          <span class="inline dark:hidden">🌙 Dark</span>
+          <span class="hidden dark:inline">☀️ Light</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<script>
+  // Theme toggle
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const html = document.documentElement;
+    const willBeDark = !html.classList.contains('dark');
+    html.classList.toggle('dark', willBeDark);
+    localStorage.setItem('theme', willBeDark ? 'dark' : 'light');
+  });
+</script>
+</body>
+

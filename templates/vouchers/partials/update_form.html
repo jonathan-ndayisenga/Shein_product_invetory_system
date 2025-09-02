@@ -1,0 +1,48 @@
+{% load widget_tweaks %}
+
+<form action="{% url 'voucher_update' voucher.pk %}" method="POST" class="w-full">
+    {% csrf_token %}
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <!-- Remove form.as_p - this is rendering the first button -->
+        
+        <div>
+            <label for="{{ form.client_name.id_for_label }}" class="block font-semibold mb-1">Client Name</label>
+            {% render_field form.client_name class="w-full border rounded p-2" %}
+        </div>
+        
+        <div>
+            <label for="{{ form.phone.id_for_label }}" class="block font-semibold mb-1">Phone</label>
+            {% render_field form.phone class="w-full border rounded p-2" %}
+        </div>
+        
+        <div>
+            <label for="{{ form.total_usd.id_for_label }}" class="block font-semibold mb-1">Total USD</label>
+            {% render_field form.total_usd class="w-full border rounded p-2" readonly="readonly" %}
+        </div>
+        
+        <div>
+            <label for="{{ form.amount_paid.id_for_label }}" class="block font-semibold mb-1">Amount Paid (UGX)</label>
+            {% render_field form.amount_paid class="w-full border rounded p-2" %}
+        </div>
+        
+        <div>
+            <label for="{{ form.status.id_for_label }}" class="block font-semibold mb-1">Status</label>
+            {% render_field form.status class="w-full border rounded p-2" %}
+        </div>
+        
+        <div class="sm:col-span-2">
+            <label for="{{ form.shein_link.id_for_label }}" class="block font-semibold mb-1">Shein Cart Link</label>
+            {% render_field form.shein_link class="w-full border rounded p-2" %}
+        </div>
+    </div>
+
+    <div class="flex justify-end">
+        <button 
+            type="submit" 
+            class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+            Update Voucher
+        </button>
+    </div>
+</form>

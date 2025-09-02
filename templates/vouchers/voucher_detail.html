@@ -1,0 +1,59 @@
+{% extends 'vouchers/base.html' %}
+{% load widget_tweaks %}
+
+
+{% block content %}
+<div class="bg-white text-black shadow rounded-xl p-6 max-w-3xl mx-auto">
+  <div class="flex justify-between items-center border-b border-gray-200 pb-4 mb-4">
+    <h5 class="text-xl font-bold">Voucher #{{ voucher.id }}</h5>
+    <span class="px-3 py-1 rounded text-white text-sm font-medium 
+                 {% if voucher.status == 'paid' %}
+                   bg-green-600
+                 {% elif voucher.status == 'partial' %}
+                   bg-yellow-500
+                 {% else %}
+                   bg-red-600
+                 {% endif %}">
+      {{ voucher.get_status_display }}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-sm">
+    <div class="space-y-2">
+      <p><span class="font-semibold">Client:</span> {{ voucher.client_name }}</p>
+      <p><span class="font-semibold">Phone:</span> {{ voucher.phone }}</p>
+      <p><span class="font-semibold">Date:</span> {{ voucher.created_at|date:"M d, Y" }}</p>
+    </div>
+    <div class="space-y-2">
+      <p><span class="font-semibold">Total USD:</span> ${{ voucher.total_usd }}</p>
+      <p><span class="font-semibold">Exchange Rate:</span> {{ voucher.exchange_rate }}</p>
+      <p><span class="font-semibold">Tax:</span> {{ voucher.tax_percentage }}%</p>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6 text-sm">
+    <p><span class="font-semibold">Total UGX:</span> {{ voucher.total_ugx|floatformat:0 }}</p>
+    <p><span class="font-semibold">Amount Paid:</span> {{ voucher.amount_paid|floatformat:0 }}</p>
+    <p><span class="font-semibold">Balance:</span> {{ voucher.balance|floatformat:0 }}</p>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-4 mb-6">
+    <a href="{{ voucher.shein_link }}" target="_blank" 
+       class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm text-center">
+      View Shein Cart
+    </a>
+    <a href="{% url 'voucher_pdf' voucher.pk %}" 
+       class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm text-center">
+      Download PDF
+    </a>
+  </div>
+
+  <p class="text-sm"><strong>WhatsApp Sent:</strong> 
+    {% if voucher.whatsapp_sent %}
+      <span class="text-green-600 font-bold">✅</span>
+    {% else %}
+      <span class="text-red-600 font-bold">❌</span>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}
